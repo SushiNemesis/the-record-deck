@@ -1,0 +1,1 @@
+Copy your shared audio and optional cover images here, then list them in ../songs.json.
