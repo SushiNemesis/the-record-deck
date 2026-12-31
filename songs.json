@@ -2,103 +2,128 @@
   "songs": [
     {
       "title": "Self Control",
-      "file": "songs/1.%20Self%20Control.mp3"
+      "file": "songs/1.%20Self%20Control.mp3",
+      "cover": "songs/covers/cover-01.jpg"
     },
     {
       "title": "Pink + White",
-      "file": "songs/2.%20Pink%20%2B%20White.mp3"
+      "file": "songs/2.%20Pink%20%2B%20White.mp3",
+      "cover": "songs/covers/cover-02.jpg"
     },
     {
       "title": "Ode To The Mets",
-      "file": "songs/3.%20Ode%20To%20The%20Mets.mp3"
+      "file": "songs/3.%20Ode%20To%20The%20Mets.mp3",
+      "cover": "songs/covers/cover-03.jpg"
     },
     {
       "title": "Weird Fishes _ Arpeggi",
-      "file": "songs/4.%20Weird%20Fishes%20_%20Arpeggi.mp3"
+      "file": "songs/4.%20Weird%20Fishes%20_%20Arpeggi.mp3",
+      "cover": "songs/covers/cover-04.jpg"
     },
     {
       "title": "Selfless",
-      "file": "songs/5.%20Selfless.mp3"
+      "file": "songs/5.%20Selfless.mp3",
+      "cover": "songs/covers/cover-05.jpg"
     },
     {
       "title": "Creep",
-      "file": "songs/6.%20Creep.mp3"
+      "file": "songs/6.%20Creep.mp3",
+      "cover": "songs/covers/cover-06.jpg"
     },
     {
       "title": "Fake Plastic Trees",
-      "file": "songs/7.%20Fake%20Plastic%20Trees.mp3"
+      "file": "songs/7.%20Fake%20Plastic%20Trees.mp3",
+      "cover": "songs/covers/cover-07.jpg"
     },
     {
       "title": "Always",
-      "file": "songs/8.%20Always.mp3"
+      "file": "songs/8.%20Always.mp3",
+      "cover": "songs/covers/cover-08.jpg"
     },
     {
       "title": "Best Part (feat. H.E.R.)",
-      "file": "songs/9.%20Best%20Part%20%28feat.%20H.E.R.%29.mp3"
+      "file": "songs/9.%20Best%20Part%20%28feat.%20H.E.R.%29.mp3",
+      "cover": "songs/covers/cover-09.jpg"
     },
     {
       "title": "Runaway",
-      "file": "songs/10.%20Runaway.mp3"
+      "file": "songs/10.%20Runaway.mp3",
+      "cover": "songs/covers/cover-10.jpg"
     },
     {
       "title": "Heartless",
-      "file": "songs/11.%20Heartless.mp3"
+      "file": "songs/11.%20Heartless.mp3",
+      "cover": "songs/covers/cover-11.jpg"
     },
     {
       "title": "Die For You",
-      "file": "songs/12.%20Die%20For%20You.mp3"
+      "file": "songs/12.%20Die%20For%20You.mp3",
+      "cover": "songs/covers/cover-12.jpg"
     },
     {
       "title": "SLOW DANCING IN THE DARK",
-      "file": "songs/13.%20SLOW%20DANCING%20IN%20THE%20DARK.mp3"
+      "file": "songs/13.%20SLOW%20DANCING%20IN%20THE%20DARK.mp3",
+      "cover": "songs/covers/cover-13.jpg"
     },
     {
       "title": "MY EYES",
-      "file": "songs/14.%20MY%20EYES.mp3"
+      "file": "songs/14.%20MY%20EYES.mp3",
+      "cover": "songs/covers/cover-14.jpg"
     },
     {
       "title": "Father Stretch My Hands Pt. 1",
-      "file": "songs/15.%20Father%20Stretch%20My%20Hands%20Pt.%201.mp3"
+      "file": "songs/15.%20Father%20Stretch%20My%20Hands%20Pt.%201.mp3",
+      "cover": "songs/covers/cover-15.jpg"
     },
     {
       "title": "Solar Eclipse (feat. Don Toliver)",
-      "file": "songs/16.%20Solar%20Eclipse%20%28feat.%20Don%20Toliver%29.mp3"
+      "file": "songs/16.%20Solar%20Eclipse%20%28feat.%20Don%20Toliver%29.mp3",
+      "cover": "songs/covers/cover-16.jpg"
     },
     {
       "title": "Passionfruit",
-      "file": "songs/17.%20Passionfruit.mp3"
+      "file": "songs/17.%20Passionfruit.mp3",
+      "cover": "songs/covers/cover-17.jpg"
     },
     {
       "title": "nothing",
-      "file": "songs/18.%20nothing.mp3"
+      "file": "songs/18.%20nothing.mp3",
+      "cover": "songs/covers/cover-18.jpg"
     },
     {
       "title": "Less Than Zero",
-      "file": "songs/19.%20Less%20Than%20Zero.mp3"
+      "file": "songs/19.%20Less%20Than%20Zero.mp3",
+      "cover": "songs/covers/cover-19.jpg"
     },
     {
       "title": "Starboy",
-      "file": "songs/20.%20Starboy.mp3"
+      "file": "songs/20.%20Starboy.mp3",
+      "cover": "songs/covers/cover-20.jpg"
     },
     {
       "title": "I Wanna Be Yours",
-      "file": "songs/21.%20I%20Wanna%20Be%20Yours.mp3"
+      "file": "songs/21.%20I%20Wanna%20Be%20Yours.mp3",
+      "cover": "songs/covers/cover-21.jpg"
     },
     {
       "title": "Motion Picture Soundtrack",
-      "file": "songs/22.%20Motion%20Picture%20Soundtrack.mp3"
+      "file": "songs/22.%20Motion%20Picture%20Soundtrack.mp3",
+      "cover": "songs/covers/cover-22.jpg"
     },
     {
       "title": "Bad Religion",
-      "file": "songs/23.%20Bad%20Religion.mp3"
+      "file": "songs/23.%20Bad%20Religion.mp3",
+      "cover": "songs/covers/cover-23.jpg"
     },
     {
       "title": "Pyramids",
-      "file": "songs/24.%20Pyramids.mp3"
+      "file": "songs/24.%20Pyramids.mp3",
+      "cover": "songs/covers/cover-24.jpg"
     },
     {
       "title": "Thinkin Bout You",
-      "file": "songs/25.%20Thinkin%20Bout%20You.mp3"
+      "file": "songs/25.%20Thinkin%20Bout%20You.mp3",
+      "cover": "songs/covers/cover-25.jpg"
     }
   ]
 }
