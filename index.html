@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
   <title>The Record Deck</title>
   <style>
     :root {
       color-scheme: light;
-      --paper: #fcf5e9;
+      --paper: #eaddc6;
       --ink: #292a25;
       --muted: #605d50;
       --line: #b4907b;
@@ -21,18 +22,23 @@
       background: var(--paper);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; height: 100vh; height: 100dvh; overflow: clip; background: radial-gradient(ellipse at 9% 13%, #f7dabc 0%, transparent 48%), radial-gradient(ellipse at 93% 86%, #e4ebd9 0%, transparent 42%), var(--paper); }
-    header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--header); padding-inline: var(--panel-inset); pointer-events: none; }
+    body { margin: 0; height: 100vh; height: 100dvh; overflow: clip; background: var(--paper); }
+    header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: var(--header); padding-inline: var(--panel-inset); color: #eee5d4; background: #000; }
     header strong { font-size: clamp(17px, 2vw, 27px); letter-spacing: .025em; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     button, input { font: inherit; }
     button { color: inherit; cursor: pointer; background: #fffcf451; border: 1px dashed var(--line); border-radius: 9px; min-height: clamp(32px, 5.4dvh, 42px); padding: 6px 10px; }
     button:hover:not(:disabled) { background: #f2e0cf; border-color: var(--accent); }
     button:disabled { opacity: .63; cursor: default; }
-    #add { width: calc(var(--panel-width) - 2 * var(--panel-inset)); color: #fffef5; background: var(--green); border-color: var(--green); white-space: nowrap; pointer-events: auto; }
-    #add:hover { color: var(--green); background: #e7eddf; }
-    #nightScene { pointer-events: auto; white-space: nowrap; color: #4b5449; background: #fcf5e9d9; }
-    #nightScene:hover { background: #fff2db; }
+    #add { width: calc(var(--panel-width) - 2 * var(--panel-inset)); color: #f3ead9; background: #344c3e; border: 1px solid #596d5f; white-space: nowrap; }
+    #add:hover { background: #455e4e; }
+    #nightScene { display: grid; align-items: center; padding: 0; background: transparent; border: 0; }
+    #nightScene:hover { background: transparent; }
+    .switch-track { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, 1fr); place-items: center; width: 58px; height: 30px; border: 1px solid #736957; border-radius: 99px; color: #c8bca5; background: #24231f; font-size: 15px; }
+    .switch-track::before { content: ''; position: absolute; z-index: -1; left: 3px; top: 2px; width: 24px; height: 24px; border-radius: 50%; background: #dcc397; transition: transform .18s ease; }
+    #nightScene[aria-checked='true'] .switch-track::before { transform: translateX(26px); background: #c1c8d3; }
+    #nightScene[aria-checked='false'] .switch-day, #nightScene[aria-checked='true'] .switch-night { color: #211f1b; }
+    @media (prefers-reduced-motion: reduce) { .switch-track::before { transition: none; } }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
     .layout { width: 100%; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-width); grid-template-rows: minmax(0, 1fr); }
     .stage {
@@ -45,7 +51,7 @@
       overflow: hidden;
       --art-width: min(91cqw, calc(90cqh * 1.54));
       --art-height: min(90cqh, calc(91cqw / 1.18644));
-      background: linear-gradient(154deg, #f5d8ba47, #ffecd72c 54%, #dce7d050), var(--paper);
+      background: radial-gradient(ellipse at 9% 52%, #edcc9585, transparent 57%), linear-gradient(154deg, #ca9c7238, transparent 58%, #b7ad8d33), var(--paper);
     }
     .stage::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: var(--wall-grain); mask-image: linear-gradient(to right, transparent calc(var(--art-width) - 48px), black var(--art-width)), linear-gradient(to bottom, black calc(100% - var(--art-height) - 12px), transparent calc(100% - var(--art-height) + 14px)); }
     .scene { position: relative; width: var(--art-width); height: var(--art-height); }
@@ -55,7 +61,7 @@
     .hotspot:hover:not(:disabled) { background: transparent; }
     #armTarget { left: 61.5%; top: 38%; width: 20%; height: 19%; }
     #shelfTarget { left: 59%; top: 83%; width: 35%; height: 17%; }
-    .panel { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(9px, 1.45dvh, 17px); padding: calc(var(--header) + 4px) var(--panel-inset) 14px; border-left: 1px solid #b4907b44; background: linear-gradient(160deg, #fff3de, #e6eddf); font-size: 13px; }
+    .panel { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(9px, 1.45dvh, 17px); padding: calc(var(--header) + 4px) var(--panel-inset) 14px; border-left: 1px solid #b4907b44; background: linear-gradient(160deg, #eadcc1, #d9dbca); font-size: 13px; }
     .cover-section { --cover-size: min(100%, clamp(126px, calc(100dvh - 500px), 236px)); min-width: 0; display: grid; justify-items: center; gap: 5px; }
     .cover-frame { position: relative; width: var(--cover-size); overflow: hidden; aspect-ratio: 1; border: 1px solid #8e6c5363; border-radius: 5px; box-shadow: 0 4px 12px #31281e22; background: #eee1ce; }
     .cover-frame img, .cover-placeholder { width: 100%; height: 100%; display: block; }
@@ -63,7 +69,7 @@
     .cover-placeholder { position: absolute; inset: 0; background: linear-gradient(138deg, #ffffff36, transparent 56%), var(--sleeve, #9a654f); }
     .cover-placeholder::before { content: ''; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle at center, #eaf0d5 0 2%, #edc596 3% 17%, #30302c 18% 26%, transparent 27%), repeating-radial-gradient(circle at center, #242826 0 3px, #353834 3px 4px); box-shadow: 3px 4px 9px #2a231f55; }
     .cover-meta { min-width: 0; width: var(--cover-size); display: flex; align-items: baseline; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; }
-    .cover-meta .label { margin: 0; }
+    .cover-meta:has(button[hidden]) { display: none; }
     #editCover { border: 0; padding: 4px 0; min-height: 25px; color: var(--green); text-decoration: underline; text-underline-offset: 3px; background: transparent; text-align: left; }
     #editCover:hover { color: var(--accent); background: transparent; }
     .label { display: block; margin-bottom: 7px; color: var(--green); text-transform: uppercase; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
@@ -79,7 +85,7 @@
     .wide { width: 100%; }
     .row { display: flex; gap: 10px; }
     .row button { flex: 1; }
-    #loadRecord, #lower { background: #e7edde; border-color: #829a81; color: #2e533f; }
+    #loadRecord, #lower { background: #d2dac7; border-color: #829a81; color: #2e533f; }
     #loadRecord:hover:not(:disabled), #lower:hover:not(:disabled) { background: #d4e2cc; }
     #message { margin: 8px 0 0; color: var(--accent); line-height: 1.3; }
     #message:empty { display: none; }
@@ -102,7 +108,6 @@
       --green: #d0d8bb;
     }
     [data-scene='night'] body { background: var(--paper); }
-    [data-scene='night'] header strong { text-shadow: 0 1px 8px #0e111c; }
     [data-scene='night'] .stage { background: radial-gradient(ellipse at 14% 54%, #a78355, transparent 62%), linear-gradient(148deg, #72604f, #675847 58%, #574d47); }
     [data-scene='night'] .stage::before { display: none; }
     [data-scene='night'] #roomWall { visibility: visible; }
@@ -112,25 +117,31 @@
     [data-scene='night'] button:hover:not(:disabled) { background: #3c3a41; }
     [data-scene='night'] .hotspot { background: transparent; }
     [data-scene='night'] .hotspot:hover:not(:disabled) { background: transparent; }
-    [data-scene='night'] #nightScene { color: #30271a; background: #f1c786; border-color: #f1c786; }
-    [data-scene='night'] #nightScene:hover { background: #ffe0a8; }
-    [data-scene='night'] #add { background: #45594d; border-color: #899886; }
-    [data-scene='night'] #add:hover { color: var(--ink); background: #526757; }
     [data-scene='night'] #loadRecord, [data-scene='night'] #lower { background: #34463e; border-color: #839a86; color: #e3ecd7; }
     [data-scene='night'] #loadRecord:hover:not(:disabled), [data-scene='night'] #lower:hover:not(:disabled) { background: #455c4f; }
     @media (max-width: 680px), (max-aspect-ratio: 1/1) {
-      header { position: relative; }
-      .layout { height: calc(100dvh - var(--header)); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-      .stage { place-items: end start; --art-width: min(95cqw, calc(94cqh * 1.18644)); --art-height: min(94cqh, calc(95cqw / 1.18644)); }
-      .panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 9px; border-left: 0; border-top: 1px solid #b4907b44; padding: 8px max(3vw, calc((100vw - 460px) / 2)); font-size: 12px; }
-      .cover-section { --cover-size: 100%; grid-template-columns: minmax(54px, 72px) minmax(0, 1fr); align-items: center; }
-      .cover-meta { display: block; }
-      .cover-meta .label { font-size: 10px; }
+      body { height: auto; min-height: 100dvh; overflow: visible; }
+      header { position: relative; min-height: 56px; height: auto; padding-block: 6px; flex-wrap: wrap; gap: 3px 8px; }
+      header strong { font-size: clamp(14px, 4.15vw, 20px); }
+      .header-actions { margin-left: auto; }
+      .layout { height: auto; min-height: calc(100svh - 56px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+      .stage { height: min(79vw, 47svh, 500px); place-items: end center; --art-width: min(100cqw, calc(100cqh * 1.18644)); --art-height: min(100cqh, calc(100cqw / 1.18644)); }
+      .panel { display: grid; grid-template-columns: clamp(66px, 20vw, 92px) minmax(0, 1fr); align-content: start; align-items: center; gap: 12px; border-left: 0; border-top: 1px solid #b4907b44; padding: 14px max(14px, calc((100vw - 460px) / 2)) 16px; font-size: 13px; }
+      .cover-section { --cover-size: 100%; align-self: start; }
+      .cover-meta { justify-content: center; text-align: center; }
+      #editCover { text-align: center; font-size: 11px; }
+      .playback { min-width: 0; }
+      .playback h1, .playback #trackName { white-space: normal; overflow-wrap: anywhere; }
       .label { margin-bottom: 4px; }
-      .row { gap: 6px; }
-      #trackPanel { grid-column: 2; }
+      .shelf, .needle, #trackPanel { grid-column: 1 / -1; }
+      .browse { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+      .needle { display: grid; grid-template-columns: 57px minmax(0, 1fr); align-items: center; }
+      .needle .label { margin-bottom: 0; }
+      .needle .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .track-options { position: static; width: 100%; margin-top: 8px; }
+      summary { padding-block: 5px; }
       #message { grid-column: 1 / -1; font-size: 11px; }
-      #add, #nightScene { width: auto; font-size: 12px; }
+      #add { width: auto; font-size: 12px; }
     }
     @media (min-width: 681px) and (min-aspect-ratio: 1.001/1) and (max-height: 650px) {
       .cover-section { --cover-size: 100%; grid-template-columns: clamp(52px, 11dvh, 78px) minmax(0, 1fr); align-items: center; }
@@ -144,14 +155,14 @@
     }
     @media (pointer: coarse) and (min-height: 530px) { button, #editCover { min-height: 44px; } .hotspot { min-height: 0; } }
     @media (min-width: 681px) and (max-height: 380px) { .panel { justify-content: flex-start; overflow-y: auto; } }
-    @media (max-width: 360px) { header { gap: 5px; padding-inline: 3vw; } header strong { font-size: 14px; } .header-actions { gap: 4px; } .header-actions button { padding-inline: 5px; } .panel button { padding-inline: 4px; } .browse { grid-template-columns: 24px 1fr 24px; } }
+    @media (max-width: 360px) { header { padding-inline: 10px; } .header-actions { gap: 6px; } #add { padding-inline: 6px; } }
   </style>
 </head>
 <body>
   <header>
     <strong>The Record Deck</strong>
     <div class="header-actions">
-      <button id="nightScene" type="button" role="switch" aria-checked="false" aria-label="Night scene">☾ Night</button>
+      <button id="nightScene" type="button" role="switch" aria-checked="false" aria-label="Night mode"><span class="switch-track" aria-hidden="true"><span class="switch-day">☀</span><span class="switch-night">☾</span></span></button>
       <button id="add" type="button">＋ Add a song</button>
     </div>
   </header>
@@ -165,24 +176,23 @@
       </section>
     </div>
     <aside class="panel" aria-label="Record controls">
-      <section class="cover-section" aria-labelledby="coverLabel">
+      <section class="cover-section" aria-label="Artwork">
         <div class="cover-frame" id="coverFrame">
           <div id="coverPlaceholder" class="cover-placeholder" aria-hidden="true"></div>
           <img id="coverImage" alt="" decoding="async" hidden>
         </div>
         <div class="cover-meta">
-          <div class="label" id="coverLabel">Song cover</div>
           <button id="editCover" type="button" hidden>Add artwork</button>
         </div>
       </section>
-      <section aria-labelledby="nowLabel">
+      <section class="playback" aria-labelledby="nowLabel">
         <div class="label" id="nowLabel">Turntable</div>
         <h1 id="songTitle">No record on the deck</h1>
         <p class="muted" id="trackName">Add a song from your device.</p>
         <input id="progress" class="progress" type="range" min="0" max="1000" value="0" aria-label="Playback position" disabled>
         <div class="time"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
       </section>
-      <section aria-label="Browse the shelf">
+      <section class="shelf" aria-label="Browse the shelf">
         <div class="browse">
           <button id="prevSong" type="button" aria-label="Previous song" disabled>‹</button>
           <span>Browse songs</span>
@@ -191,7 +201,7 @@
         <p class="muted song-name" id="count">The shelf is empty</p>
         <button class="wide" id="loadRecord" type="button" disabled>Place record on player</button>
       </section>
-      <section aria-labelledby="needleLabel">
+      <section class="needle" aria-labelledby="needleLabel">
         <div class="label" id="needleLabel">Needle</div>
         <div class="row">
           <button id="lower" type="button" aria-label="Lower needle and play" disabled>↓ Lower</button>
@@ -661,11 +671,12 @@ function createScene(canvas, wallCanvas) {
         const north = row > 0 ? luminance(pixels, i - cols * 4) : tone;
         const south = row + 1 < rows ? luminance(pixels, i + cols * 4) : tone;
         const surroundings = (west + east + north + south) / 4;
+        const exposure = night ? 0 : Math.max(0, (tone - 145) / 110);
         const cast = night ? 0 : sunLight[sceneRow * layout.cols + column] * Math.max(0, Math.min(1, (tone - 162) / 61));
-        const detail = tone + .42 * (tone - surroundings) + cast * 14;
-        red = Math.min(255, red + cast * 9);
-        green = Math.min(255, green + cast * 21);
-        blue = Math.min(255, blue + cast * 34);
+        const detail = tone + .42 * (tone - surroundings) + cast * 12 - exposure * 13;
+        red = Math.min(255, red - exposure * 13 + cast * 11);
+        green = Math.min(255, green - exposure * 23 + cast * 19);
+        blue = Math.min(255, blue - exposure * 33 + cast * 30);
         const chroma = Math.max(red, green, blue) - Math.min(red, green, blue);
         const dither = (column * 13 + sceneRow * 7) % 11 - 5;
         const level = Math.max(0, Math.min(15, Math.round((248 - detail) / 14 + dither * .08)));
@@ -1106,7 +1117,6 @@ function renderCover() {
   const picture = selected?.cover ?? null;
   coverButton.hidden = !selected?.file;
   coverButton.textContent = picture ? 'Change artwork' : 'Add artwork';
-  byId('coverLabel').textContent = selected && loaded && selected !== loaded ? 'Selected cover' : 'Song cover';
   byId('coverFrame').style.setProperty('--sleeve', sleeveColors[Math.max(0, songs.indexOf(selected)) % sleeveColors.length]);
   coverImage.alt = selected ? `Cover art for ${selected.name}` : '';
   if (picture === displayedCover) return;
